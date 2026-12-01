@@ -205,7 +205,7 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
             لا توجد خدمات مطابقة لبحثك.
           </p>
         ) : (
-          <div className="grid grid-cols-2 gap-3 pb-6 sm:gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 pb-6 sm:gap-4 md:grid-cols-3 lg:gap-6 xl:grid-cols-4 max-md:[&>*:last-child:nth-child(odd)]:col-span-2">
             {results.map((s) => (
               <ServiceCard key={s.id} service={s} />
             ))}
