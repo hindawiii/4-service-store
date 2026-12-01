@@ -7,6 +7,16 @@ import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { CATEGORIES, type Service, type ServiceCategory } from "@/data/services";
 import logoIcon from "@/assets/logo-icon.png";
 
+const GUIDE_HUBS = [
+  { to: "/resources", label: "مصادر التعلم", icon: "BookOpen", cats: ["course"], hint: "البرمجة والتصميم واللغات" },
+  { to: "/media-guide", label: "منصات الأنمي والألعاب", icon: "Tv", cats: ["anime", "games"], hint: "الرسمية والقانونية والتحذيرات" },
+  { to: "/emulators", label: "المحاكيات وفحص التوافق", icon: "Gamepad2", cats: ["games"], hint: "أي محاكي يناسب جهازك" },
+  { to: "/local-ai", label: "الذكاء الاصطناعي المحلي", icon: "Bot", cats: ["ai"], hint: "هل يشغّل جهازك الموديل؟" },
+  { to: "/operating-systems", label: "ويندوز ولينكس", icon: "Laptop", cats: ["software"], hint: "مقارنة الأنظمة" },
+  { to: "/system-tools", label: "التعريفات وأدوات الحرق", icon: "Wrench", cats: ["software"], hint: "حزم التشغيل والضغط" },
+  { to: "/phones", label: "صيانة الهواتف", icon: "Smartphone", cats: ["phones"], hint: "الشركات وأدوات التفليش" },
+] as const satisfies readonly { to: string; label: string; icon: string; cats: readonly ServiceCategory[]; hint: string }[];
+
 export function ServicesExplorer({ services }: { services: Service[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ServiceCategory | "all">("all");
@@ -102,104 +112,30 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
           </div>
         </div>
 
-        {(category === "course" || category === "all") && (
-          <Link
-            to="/resources"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="BookOpen" className="size-5" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-foreground">مصادر البرمجة والتصميم والتعلم</span>
-              <span className="block text-xs text-muted-foreground">تعلم عملي، GitHub وبدائله، UI / UX، إلهام بصري ولغات أجنبية</span>
-            </span>
-          </Link>
-        )}
-        {(category === "anime" || category === "games" || category === "all") && (
-          <Link
-            to="/media-guide"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="Tv" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-foreground">دليل منصات الأنمي والألعاب</span>
-              <span className="block text-xs text-muted-foreground">الرسمية والقانونية المجانية، والتحذيرات، والقديم مقابل الجديد</span>
-            </span>
-          </Link>
-        )}
-        {(category === "games" || category === "all") && (
-          <Link
-            to="/emulators"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="Gamepad2" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-foreground">ركن المحاكيات وفحص توافق جهازك</span>
-              <span className="block text-xs text-muted-foreground">اعرف أي محاكي (PS1، PS2، PS3، PSP، أندرويد) يناسب جهازك</span>
-            </span>
-          </Link>
-        )}
-        {(category === "ai" || category === "all") && (
-          <Link
-            to="/local-ai"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="Bot" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-foreground">مركز الذكاء الاصطناعي المحلي</span>
-              <span className="block text-xs text-muted-foreground">Llama و Qwen و Gemma و DeepSeek — وهل يشغّلها جهازك؟</span>
-            </span>
-          </Link>
-        )}
-        {(category === "software" || category === "all") && (
-          <Link
-            to="/system-tools"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="Laptop" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-foreground">حزم التشغيل والتعريفات وأدوات الحرق والضغط</span>
-              <span className="block text-xs text-muted-foreground">Visual C++، DirectX، تعريفات الشاشة، Ventoy، Rufus، 7-Zip</span>
-            </span>
-          </Link>
-        )}
-        {(category === "software" || category === "all") && (
-          <Link
-            to="/operating-systems"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="Laptop" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-foreground">مقارنة أنظمة ويندوز ولينكس</span>
-              <span className="block text-xs text-muted-foreground">أي نظام يناسب جهازك؟ المتطلبات، التثبيت، والأخطاء الشائعة</span>
-            </span>
-          </Link>
-        )}
-        {(category === "phones" || category === "all") && (
-          <Link
-            to="/phones"
-            className="surface-card mb-4 flex items-center gap-3 rounded-3xl p-4 transition-colors hover:border-primary/50"
-          >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <ServiceIcon name="Smartphone" className="size-5" />
-            </span>
-            <span className="flex-1">
-              <span className="block text-sm font-bold text-foreground">مركز صيانة وتفليش الهواتف</span>
-              <span className="block text-xs text-muted-foreground">الشركات وموديلاتها، وأدوات Odin وMi Flash وSP Flash وQFIL</span>
-            </span>
-          </Link>
-        )}
+        {(() => {
+          const hubs = GUIDE_HUBS.filter((h) => category === "all" || (h.cats as readonly string[]).includes(category));
+          if (hubs.length === 0) return null;
+          return (
+            <nav aria-label="الأدلة والمراكز المعرفية" className="mb-4">
+              <p className="mb-2 text-xs font-medium text-muted-foreground">الأدلة والمراكز المعرفية</p>
+              <div className="-mx-4 overflow-x-auto px-4 pb-1">
+                <div className="flex w-max gap-2">
+                  {hubs.map((h) => (
+                    <Link
+                      key={h.to}
+                      to={h.to}
+                      title={h.hint}
+                      className="flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                    >
+                      <ServiceIcon name={h.icon} className="size-4" />
+                      {h.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </nav>
+          );
+        })()}
         {results.length === 0 ? (
           <p className="py-16 text-center text-sm text-muted-foreground">
             لا توجد خدمات مطابقة لبحثك.
