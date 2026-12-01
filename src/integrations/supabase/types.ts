@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -59,6 +60,7 @@ export type Database = {
           service_name: string
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -107,6 +109,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contact_phone?: string | null
           created_at?: string
@@ -141,6 +144,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -168,6 +172,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           comment?: string | null
@@ -204,7 +209,7 @@ export type Database = {
           category: Database["public"]["Enums"]["service_category"]
           created_at: string
           description: string
-          details: Json
+          details: NonNullable<Json>
           developer: string | null
           featured: boolean
           icon: string
@@ -216,12 +221,13 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category: Database["public"]["Enums"]["service_category"]
           created_at?: string
           description?: string
-          details?: Json
+          details?: NonNullable<Json>
           developer?: string | null
           featured?: boolean
           icon?: string
@@ -238,7 +244,7 @@ export type Database = {
           category?: Database["public"]["Enums"]["service_category"]
           created_at?: string
           description?: string
-          details?: Json
+          details?: NonNullable<Json>
           developer?: string | null
           featured?: boolean
           icon?: string
@@ -259,6 +265,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
