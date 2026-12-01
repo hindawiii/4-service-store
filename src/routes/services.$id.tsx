@@ -122,6 +122,7 @@ function ServiceDetail() {
           <h2 className="text-sm font-bold text-foreground">وصف الخدمة</h2>
           <p className="mt-2 text-sm leading-7 text-muted-foreground">{service.description}</p>
         </div>
+        {service.price > 0 ? (
         <div className="surface-card flex items-center justify-between rounded-3xl p-5">
           <div>
             <p className="text-xs text-muted-foreground">السعر</p>
@@ -136,6 +137,12 @@ function ServiceDetail() {
             اطلب الآن
           </button>
         </div>
+        ) : (
+          <div className="surface-card rounded-3xl p-5">
+            <p className="text-sm font-bold text-accent">دليل تقني مجاني</p>
+            <p className="mt-1 text-xs text-muted-foreground">اقرأ التفاصيل والروابط أدناه مباشرة، دون إضافة للسلة أو دفع.</p>
+          </div>
+        )}
 
         {hasDetails(details) ? <ServiceDetailsView details={details!} /> : null}
 

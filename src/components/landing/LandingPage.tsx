@@ -72,7 +72,8 @@ const PAYMENTS = [
 export function LandingPage({ services }: { services: Service[] }) {
   const featured = services.filter((s) => s.featured).slice(0, 6);
   const showcase = (featured.length ? featured : services.slice(0, 6)).slice(0, 6);
-  const minPrice = services.length ? Math.min(...services.map((s) => s.price)) : 5;
+  const paidPrices = services.map((s) => s.price).filter((p) => p > 0);
+  const minPrice = paidPrices.length ? Math.min(...paidPrices) : 5;
 
   return (
     <div dir="rtl" className="min-h-screen bg-background">

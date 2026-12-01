@@ -24,7 +24,13 @@ export function ServiceCard({ service }: { service: Service }) {
       </div>
       <div className="mt-auto space-y-3 border-t border-border pt-4">
         <div className="flex items-center justify-between">
-          <span className="text-lg font-bold text-primary">${service.price}</span>
+          {service.price > 0 ? (
+            <span className="text-lg font-bold text-primary">${service.price}</span>
+          ) : (
+            <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-bold text-accent">
+              دليل تقني مجاني
+            </span>
+          )}
           <span className="flex items-center gap-1 text-xs text-muted-foreground transition-colors group-hover:text-primary">
             التفاصيل
             <ArrowUpLeft className="size-4" strokeWidth={1.5} />
