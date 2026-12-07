@@ -19,7 +19,7 @@ export const Route = createFileRoute("/media-guide")({
 });
 
 const chip = (on: boolean) =>
-  `rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`;
+  `rounded-chip border px-3 py-1.5 text-xs font-semibold transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`;
 const BADGE: Record<Legality, string> = {
   official: "bg-primary/15 text-primary",
   legal_free: "bg-accent/15 text-accent",
@@ -54,7 +54,7 @@ function MediaGuidePage() {
               <section key={p.id} className="surface-card space-y-2 rounded-3xl p-5 text-sm leading-7">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-base font-bold text-card-foreground">{p.name}</h2>
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${BADGE[p.legality]}`}>{LEGAL_LABEL[p.legality]}</span>
+                  <span className={`rounded-chip px-2 py-0.5 text-[11px] font-bold ${BADGE[p.legality]}`}>{LEGAL_LABEL[p.legality]}</span>
                 </div>
                 <p className="text-xs text-muted-foreground">{p.type} · {p.price}</p>
                 <p className="text-muted-foreground"><b className="text-foreground">العربية:</b> {p.arabic}</p>
@@ -64,7 +64,7 @@ function MediaGuidePage() {
                 </div>
                 <div><b className="text-foreground">كيف تبدأ:</b><ol className="list-decimal pe-5 text-muted-foreground">{p.start.map((s) => <li key={s}>{s}</li>)}</ol></div>
                 {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
                 ) : (
                   <p className="rounded-2xl bg-destructive/10 p-3 text-xs text-destructive">لا نضع روابط لمواقع غير مرخصة حفاظاً على أمانك.</p>
                 )}
@@ -92,7 +92,7 @@ function MediaGuidePage() {
                   <div><b className="text-foreground">المميزات</b><ul className="text-muted-foreground">{g.pros.map((x) => <li key={x}>+ {x}</li>)}</ul></div>
                   <div><b className="text-foreground">العيوب</b><ul className="text-muted-foreground">{g.cons.map((x) => <li key={x}>− {x}</li>)}</ul></div>
                 </div>
-                <a href={g.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
+                <a href={g.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
               </section>
             ))}
           </div>

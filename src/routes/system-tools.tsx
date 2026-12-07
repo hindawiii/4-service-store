@@ -35,7 +35,7 @@ function SystemToolsPage() {
           <button
             key={g}
             onClick={() => setGroup(g)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${group === g ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`}
+            className={`rounded-chip border px-3 py-1.5 text-xs font-semibold transition-colors ${group === g ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`}
           >
             {g === "all" ? "الكل" : GROUP_LABEL[g]}
           </button>
@@ -47,7 +47,7 @@ function SystemToolsPage() {
           <section key={t.id} className="surface-card space-y-3 rounded-3xl p-5 text-sm leading-7">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base font-bold text-card-foreground">{t.name}</h2>
-              <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${t.free ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"}`}>{t.free ? "مجاني" : "مدفوع"}</span>
+              <span className={`rounded-chip px-2 py-0.5 text-[11px] font-bold ${t.free ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"}`}>{t.free ? "مجاني" : "مدفوع"}</span>
             </div>
             <p className="text-xs text-muted-foreground">{GROUP_LABEL[t.group]} · {t.developer} · {t.platforms}</p>
             <p className="text-muted-foreground"><b className="text-foreground">الفائدة:</b> {t.purpose}</p>
@@ -66,11 +66,11 @@ function SystemToolsPage() {
             </div>
             {t.warning && <p className="rounded-2xl bg-destructive/10 p-3 text-xs text-destructive">{t.warning}</p>}
             <div className="flex flex-wrap gap-2 pt-1">
-              <a href={t.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">
+              <a href={t.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">
                 الموقع الرسمي <ExternalLink className="size-3" />
               </a>
               {t.alternative && (
-                <a href={t.alternative.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground">
+                <a href={t.alternative.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip border border-border px-3 py-1.5 text-xs font-bold text-foreground">
                   مصدر بديل: {t.alternative.label} <ExternalLink className="size-3" />
                 </a>
               )}

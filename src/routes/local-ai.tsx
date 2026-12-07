@@ -59,7 +59,7 @@ function LocalAiPage() {
       <div className="flex flex-wrap gap-2">
         {["all", ...COMPANIES].map((c) => (
           <button key={c} onClick={() => setCompany(c)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${company === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}>
+            className={`rounded-chip border px-3 py-1.5 text-xs font-semibold ${company === c ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}>
             {c === "all" ? "كل الشركات" : c}
           </button>
         ))}
@@ -78,14 +78,14 @@ function LocalAiPage() {
                 return (
                   <div key={s.label} className="flex items-center justify-between gap-2 rounded-xl border border-border px-3 py-1.5 text-xs">
                     <span className="text-foreground">{s.label} — رام {s.minRamGb}GB أو كرت {s.vramGb}GB</span>
-                    <span className={`rounded-full px-2 py-0.5 font-bold ${f.cls}`}>{f.label}</span>
+                    <span className={`rounded-chip px-2 py-0.5 font-bold ${f.cls}`}>{f.label}</span>
                   </div>
                 );
               })}
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
-              <a href={m.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
-              <a href={m.mirror} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground">التحميل عبر Ollama <ExternalLink className="size-3" /></a>
+              <a href={m.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
+              <a href={m.mirror} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip border border-border px-3 py-1.5 text-xs font-bold text-foreground">التحميل عبر Ollama <ExternalLink className="size-3" /></a>
             </div>
           </section>
         ))}

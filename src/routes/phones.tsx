@@ -19,7 +19,7 @@ export const Route = createFileRoute("/phones")({
 });
 
 const chip = (on: boolean) =>
-  `rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`;
+  `rounded-chip border px-3 py-1.5 text-xs font-semibold transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`;
 
 function PhonesPage() {
   const [tab, setTab] = useState<"brands" | "tools" | "frp">("brands");
@@ -60,7 +60,7 @@ function PhonesPage() {
                 <p className="text-muted-foreground"><b className="text-foreground">تطور ملحوظ:</b> {b.milestone}</p>
                 <p className="text-muted-foreground"><b className="text-foreground">أشهر السلاسل:</b> {b.series.join("، ")}</p>
                 <p className="text-muted-foreground"><b className="text-foreground">أداة التفليش الرسمية:</b> {b.flashTool}</p>
-                <a href={b.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
+                <a href={b.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
               </section>
             ))}
           </div>
@@ -82,8 +82,8 @@ function PhonesPage() {
               <section key={t.id} className="surface-card space-y-3 rounded-3xl p-5 text-sm leading-7">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-base font-bold text-card-foreground">{t.name}</h2>
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${t.free ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"}`}>{t.free ? "مجاني" : "مدفوع"}</span>
-                  {!t.famous && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-muted-foreground">غير مشهور لكنه فعّال</span>}
+                  <span className={`rounded-chip px-2 py-0.5 text-[11px] font-bold ${t.free ? "bg-primary/15 text-primary" : "bg-accent/15 text-accent"}`}>{t.free ? "مجاني" : "مدفوع"}</span>
+                  {!t.famous && <span className="rounded-chip bg-muted px-2 py-0.5 text-[11px] font-bold text-muted-foreground">غير مشهور لكنه فعّال</span>}
                 </div>
                 <p className="text-xs text-muted-foreground">{t.brands}</p>
                 <p className="text-muted-foreground"><b className="text-foreground">الفائدة:</b> {t.purpose}</p>
@@ -98,8 +98,8 @@ function PhonesPage() {
                 </details>
                 {t.warning && <p className="rounded-2xl bg-destructive/10 p-3 text-xs text-destructive">{t.warning}</p>}
                 <div className="flex flex-wrap gap-2">
-                  <a href={t.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
-                  {t.alternative && <a href={t.alternative.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground">مصدر بديل: {t.alternative.label} <ExternalLink className="size-3" /></a>}
+                  <a href={t.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
+                  {t.alternative && <a href={t.alternative.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip border border-border px-3 py-1.5 text-xs font-bold text-foreground">مصدر بديل: {t.alternative.label} <ExternalLink className="size-3" /></a>}
                 </div>
               </section>
             ))}
@@ -111,7 +111,7 @@ function PhonesPage() {
         <Card title={FRP_GUIDE.title}>
           <ol className="list-decimal space-y-1 pe-5">{FRP_GUIDE.steps.map((s) => <li key={s}>{s}</li>)}</ol>
           <p className="mt-3 rounded-2xl bg-destructive/10 p-3 text-xs text-destructive">{FRP_GUIDE.warning}</p>
-          <a href={FRP_GUIDE.official} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">استرداد حساب Google <ExternalLink className="size-3" /></a>
+          <a href={FRP_GUIDE.official} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">استرداد حساب Google <ExternalLink className="size-3" /></a>
         </Card>
       )}
 

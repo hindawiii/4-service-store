@@ -133,7 +133,7 @@ function EmulatorsPage() {
                   <p className="font-bold text-foreground">{e.name}</p>
                   <p className="text-xs">{e.console}</p>
                 </div>
-                <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium ${VERDICT_STYLE[v]}`}>{VERDICT_LABEL[v]}</span>
+                <span className={`shrink-0 rounded-chip px-2.5 py-1 text-[11px] font-medium ${VERDICT_STYLE[v]}`}>{VERDICT_LABEL[v]}</span>
               </div>
               <p className="mt-2 text-xs">الأدنى: رام {e.minRamGb} جيجا · معالج {TIER_LABEL[e.minCpu]} · كرت {TIER_LABEL[e.minGpu]}</p>
               <p className="mt-2 text-xs font-medium text-foreground">ما يحتاجه للتشغيل:</p>

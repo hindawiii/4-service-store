@@ -88,7 +88,7 @@ function LinkRow({ link }: { link: LinkItem }) {
         <span className="truncate">{link.label}</span>
       </span>
       <span className="flex items-center gap-2 text-xs text-muted-foreground">
-        {link.kind ? <span className="rounded-full bg-muted px-2 py-0.5">{LINK_LABEL[link.kind]}</span> : null}
+        {link.kind ? <span className="rounded-chip bg-muted px-2 py-0.5">{LINK_LABEL[link.kind]}</span> : null}
         <ExternalLink className="size-3.5" strokeWidth={1.5} />
       </span>
     </a>
@@ -141,12 +141,12 @@ export function ServiceDetailsView({ details }: { details: ServiceDetails }) {
         <Section title="التوفّر والأسعار حسب الدولة" icon={<BadgeCheck className="size-4 text-primary" strokeWidth={1.5} />}>
           <div className="flex flex-wrap gap-2">
             {availability.arabWorld && (
-              <span className="rounded-full bg-muted px-3 py-1 text-xs text-foreground">
+              <span className="rounded-chip bg-muted px-3 py-1 text-xs text-foreground">
                 الدول العربية: {AVAILABILITY_LABEL[availability.arabWorld]}
               </span>
             )}
             {availability.sudan && (
-              <span className="rounded-full bg-muted px-3 py-1 text-xs text-foreground">
+              <span className="rounded-chip bg-muted px-3 py-1 text-xs text-foreground">
                 السودان: {AVAILABILITY_LABEL[availability.sudan]}
               </span>
             )}
@@ -342,7 +342,7 @@ export function ServiceDetailsView({ details }: { details: ServiceDetails }) {
               <div key={i} className={"rounded-2xl border p-3 " + PLATFORM_STYLE[p.status]}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold text-foreground">{p.name}</span>
-                  <span className={"rounded-full px-2 py-0.5 text-[11px] " + PLATFORM_BADGE[p.status]}>
+                  <span className={"rounded-chip px-2 py-0.5 text-[11px] " + PLATFORM_BADGE[p.status]}>
                     {PLATFORM_LABEL[p.status]}
                   </span>
                 </div>

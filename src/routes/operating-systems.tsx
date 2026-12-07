@@ -98,7 +98,7 @@ function OsPage() {
       <div className="flex flex-wrap gap-2">
         {([["all", "الكل"], ["windows", "ويندوز"], ["linux", "لينكس"]] as const).map(([k, l]) => (
           <button key={k} onClick={() => setFamily(k)}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${family === k ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`}>
+            className={`rounded-chip border px-3 py-1.5 text-xs font-semibold transition-colors ${family === k ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/50"}`}>
             {l}
           </button>
         ))}
@@ -111,7 +111,7 @@ function OsPage() {
             <section key={o.id} className="surface-card space-y-3 rounded-3xl p-5 text-sm leading-7">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-base font-bold text-card-foreground">{o.name}</h2>
-                <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${FIT_CLS[r.fit]}`}>{FIT_LABEL[r.fit]}</span>
+                <span className={`rounded-chip px-2 py-0.5 text-[11px] font-bold ${FIT_CLS[r.fit]}`}>{FIT_LABEL[r.fit]}</span>
               </div>
               <p className="text-xs text-muted-foreground">{o.developer} · {o.released} · {o.status}</p>
               <p className="text-muted-foreground">{o.summary}</p>
@@ -134,9 +134,9 @@ function OsPage() {
               </details>
               {o.warning && <p className="rounded-2xl bg-destructive/10 p-3 text-xs text-destructive">{o.warning}</p>}
               <div className="flex flex-wrap gap-2 pt-1">
-                <a href={o.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
-                {o.alternative && <a href={o.alternative.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground">{o.alternative.label} <ExternalLink className="size-3" /></a>}
-                {o.course && <a href={o.course.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-bold text-foreground">تعلّم: {o.course.label} <ExternalLink className="size-3" /></a>}
+                <a href={o.official} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground">الموقع الرسمي <ExternalLink className="size-3" /></a>
+                {o.alternative && <a href={o.alternative.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip border border-border px-3 py-1.5 text-xs font-bold text-foreground">{o.alternative.label} <ExternalLink className="size-3" /></a>}
+                {o.course && <a href={o.course.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-chip border border-border px-3 py-1.5 text-xs font-bold text-foreground">تعلّم: {o.course.label} <ExternalLink className="size-3" /></a>}
               </div>
             </section>
           );

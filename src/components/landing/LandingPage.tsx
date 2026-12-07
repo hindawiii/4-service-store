@@ -103,7 +103,7 @@ export function LandingPage({ services }: { services: Service[] }) {
       <section className="hero-surface border-b border-border">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
           <div className="max-w-2xl space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
+            <span className="inline-flex items-center gap-2 rounded-chip border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
               <BadgeCheck className="size-4" strokeWidth={1.5} />
               خدمات رقمية موثوقة من الخرطوم إلى العالم
             </span>

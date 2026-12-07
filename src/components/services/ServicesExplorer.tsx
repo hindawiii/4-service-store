@@ -48,20 +48,20 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="البحث في الخدمات..."
-                className="h-12 w-full rounded-2xl border border-border bg-card/70 pr-12 pl-4 text-sm text-foreground outline-none backdrop-blur placeholder:text-muted-foreground focus:border-primary/60"
+                className="h-12 w-full rounded-panel border border-border bg-card/70 pr-12 pl-4 text-sm text-foreground outline-none backdrop-blur placeholder:text-muted-foreground focus:border-primary/60"
               />
             </div>
             <Link
               to="/cart"
               aria-label="سلة المشتريات"
-              className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-card/70 text-foreground backdrop-blur transition-colors hover:text-primary"
+              className="flex size-12 shrink-0 items-center justify-center rounded-panel border border-border bg-card/70 text-foreground backdrop-blur transition-colors hover:text-primary"
             >
               <ShoppingCart className="size-5" strokeWidth={1.5} />
             </Link>
             <Link
               to="/orders"
               aria-label="طلباتي"
-              className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-card/70 text-foreground backdrop-blur transition-colors hover:text-primary"
+              className="flex size-12 shrink-0 items-center justify-center rounded-panel border border-border bg-card/70 text-foreground backdrop-blur transition-colors hover:text-primary"
             >
               <User className="size-5" strokeWidth={1.5} />
             </Link>
@@ -69,7 +69,7 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
               <Link
                 to="/admin"
                 aria-label="لوحة التحكم"
-                className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-card/70 text-primary backdrop-blur transition-colors hover:text-primary"
+                className="flex size-12 shrink-0 items-center justify-center rounded-panel border border-border bg-card/70 text-primary backdrop-blur transition-colors hover:text-primary"
               >
                 <ShieldCheck className="size-5" strokeWidth={1.5} />
               </Link>
@@ -77,7 +77,7 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
           </div>
 
           <div className="mt-8 space-y-2">
-            <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+            <h1 className="text-[clamp(1.5rem,1.1rem+2vw,2.25rem)] font-extrabold text-foreground">
               مرحباً! اكتشف خدماتنا الرقمية
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -98,10 +98,10 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
                   type="button"
                   onClick={() => setCategory(c.id)}
                   className={
-                    "flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-sm transition-colors " +
+                    "flex items-center gap-2 rounded-panel border px-4 py-2.5 text-sm transition-colors " +
                     (active
                       ? "border-primary/50 bg-primary/15 text-primary"
-                      : "border-border bg-card text-muted-foreground hover:text-foreground")
+                      : "border-border bg-card/50 text-muted-foreground backdrop-blur hover:text-foreground")
                   }
                 >
                   <ServiceIcon name={c.icon} className="size-4" />
@@ -125,7 +125,7 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
                       key={h.to}
                       to={h.to}
                       title={h.hint}
-                      className="flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                      className="flex items-center gap-2 rounded-chip border border-primary/30 bg-primary/10 px-3.5 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
                     >
                       <ServiceIcon name={h.icon} className="size-4" />
                       {h.label}

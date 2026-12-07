@@ -33,7 +33,7 @@ export function PageShell({
       </header>
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10">
-        <h1 className="text-2xl font-extrabold text-foreground sm:text-3xl">{title}</h1>
+        <h1 className="text-[clamp(1.5rem,1.1rem+2vw,2.25rem)] font-extrabold text-foreground">{title}</h1>
         {subtitle && <p className="mt-2 text-sm leading-7 text-muted-foreground">{subtitle}</p>}
         <div className="mt-8 space-y-4">{children}</div>
       </main>

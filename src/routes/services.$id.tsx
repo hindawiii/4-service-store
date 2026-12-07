@@ -98,14 +98,14 @@ function ServiceDetail() {
               {(service.developer || service.official_url) && (
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   {service.developer && (
-                    <span className="rounded-full bg-muted px-2.5 py-1">المطوّر: {service.developer}</span>
+                    <span className="rounded-chip bg-muted px-2.5 py-1">المطوّر: {service.developer}</span>
                   )}
                   {service.official_url && (
                     <a
                       href={service.official_url}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="rounded-full bg-primary/15 px-2.5 py-1 text-primary"
+                      className="rounded-chip bg-primary/15 px-2.5 py-1 text-primary"
                     >
                       الموقع الرسمي
                     </a>

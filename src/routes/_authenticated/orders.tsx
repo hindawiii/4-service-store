@@ -61,7 +61,7 @@ function OrdersPage() {
             return (
               <div key={o.id} className="surface-card rounded-3xl p-5">
                 <div className="flex items-center justify-between">
-                  <span className={"rounded-full px-3 py-1 text-xs font-medium " + s.cls}>{s.label}</span>
+                  <span className={"rounded-chip px-3 py-1 text-xs font-medium " + s.cls}>{s.label}</span>
                   <span className="text-xs text-muted-foreground">
                     {new Date(o.created_at).toLocaleDateString("ar-EG")}
                   </span>
