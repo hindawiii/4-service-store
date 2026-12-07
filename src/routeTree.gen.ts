@@ -20,6 +20,7 @@ import { Route as MediaGuideRouteImport } from './routes/media-guide'
 import { Route as OperatingSystemsRouteImport } from './routes/operating-systems'
 import { Route as PhonesRouteImport } from './routes/phones'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SystemToolsRouteImport } from './routes/system-tools'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -85,6 +86,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/operating-systems': typeof OperatingSystemsRoute
   '/phones': typeof PhonesRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/system-tools': typeof SystemToolsRoute
   '/terms': typeof TermsRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/operating-systems': typeof OperatingSystemsRoute
   '/phones': typeof PhonesRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/system-tools': typeof SystemToolsRoute
   '/terms': typeof TermsRoute
@@ -193,6 +201,7 @@ export interface FileRoutesById {
   '/operating-systems': typeof OperatingSystemsRoute
   '/phones': typeof PhonesRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/system-tools': typeof SystemToolsRoute
   '/terms': typeof TermsRoute
@@ -217,6 +226,7 @@ export interface FileRouteTypes {
     | '/operating-systems'
     | '/phones'
     | '/privacy'
+    | '/reset-password'
     | '/resources'
     | '/system-tools'
     | '/terms'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/operating-systems'
     | '/phones'
     | '/privacy'
+    | '/reset-password'
     | '/resources'
     | '/system-tools'
     | '/terms'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/operating-systems'
     | '/phones'
     | '/privacy'
+    | '/reset-password'
     | '/resources'
     | '/system-tools'
     | '/terms'
@@ -286,6 +298,7 @@ export interface RootRouteChildren {
   OperatingSystemsRoute: typeof OperatingSystemsRoute
   PhonesRoute: typeof PhonesRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
   SystemToolsRoute: typeof SystemToolsRoute
   TermsRoute: typeof TermsRoute
@@ -371,6 +384,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -475,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   OperatingSystemsRoute: OperatingSystemsRoute,
   PhonesRoute: PhonesRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
   SystemToolsRoute: SystemToolsRoute,
   TermsRoute: TermsRoute,
