@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { ArrowRight } from "lucide-react";
+import { BackLink } from "@/components/layout/BackLink";
 import { Star } from "lucide-react";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { ServiceDetailsView } from "@/components/services/ServiceDetailsView";
@@ -81,13 +81,7 @@ function ServiceDetail() {
     <div dir="rtl" className="min-h-screen bg-background">
       <div className="hero-surface border-b border-border">
         <div className="mx-auto max-w-3xl px-4 py-6">
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
-          >
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-            رجوع للخدمات
-          </Link>
+          <BackLink to="/services">رجوع للخدمات</BackLink>
           <div className="mt-6 flex items-start gap-4">
             <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <ServiceIcon name={service.icon} className="size-7" />

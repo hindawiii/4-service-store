@@ -81,7 +81,7 @@ export function InstallPrompt() {
             </button>
           )}
         </div>
-        <button onClick={dismiss} aria-label="إغلاق" className="text-muted-foreground hover:text-foreground">
+        <button onClick={dismiss} aria-label="إغلاق" className="-mt-1 ms-2 flex size-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
           <X className="size-4" strokeWidth={1.5} />
         </button>
       </div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Loader2, Upload } from "lucide-react";
+import { Loader2, Upload } from "lucide-react";
+import { BackLink } from "@/components/layout/BackLink";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
@@ -99,10 +100,7 @@ function CheckoutPage() {
     <div dir="rtl" className="min-h-screen bg-background pb-16">
       <div className="hero-surface border-b border-border">
         <div className="mx-auto max-w-3xl px-4 py-6">
-          <Link to="/cart" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-            رجوع للسلة
-          </Link>
+          <BackLink to="/cart">رجوع للسلة</BackLink>
           <h1 className="mt-4 text-2xl font-bold text-foreground">إتمام الطلب</h1>
         </div>
       </div>

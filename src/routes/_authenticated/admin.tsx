@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
+import { BackLink } from "@/components/layout/BackLink";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
@@ -62,10 +63,7 @@ function AdminPage() {
     <div dir="rtl" className="min-h-screen bg-background pb-16">
       <div className="hero-surface border-b border-border">
         <div className="mx-auto max-w-4xl px-4 py-6">
-          <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-            الرئيسية
-          </Link>
+          <BackLink to="/">الرئيسية</BackLink>
           <h1 className="mt-4 text-2xl font-bold text-foreground">لوحة التحكم</h1>
           <div className="mt-5 flex gap-2">
             {TABS.map((t) => (

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Minus, Plus, Trash2, ArrowRight } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
+import { BackLink } from "@/components/layout/BackLink";
 import { ServiceIcon } from "@/components/services/ServiceIcon";
 import { useCart, useCartMutations } from "@/lib/cart";
 
@@ -27,10 +28,7 @@ function CartPage() {
     <div dir="rtl" className="min-h-screen bg-background pb-28">
       <div className="hero-surface border-b border-border">
         <div className="mx-auto max-w-3xl px-4 py-6">
-          <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-            متابعة التسوق
-          </Link>
+          <BackLink to="/services">متابعة التسوق</BackLink>
           <h1 className="mt-4 text-2xl font-bold text-foreground">سلة المشتريات</h1>
         </div>
       </div>

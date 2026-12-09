@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { ArrowRight, Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
+import { Eye, EyeOff, Loader2, MailCheck } from "lucide-react";
+import { BackLink } from "@/components/layout/BackLink";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
 import logoIcon from "@/assets/logo-icon.png";
@@ -81,10 +82,7 @@ function AuthPage() {
     <div dir="rtl" className="flex min-h-screen flex-col bg-background">
       <div className="hero-surface border-b border-border">
         <div className="mx-auto w-full max-w-md px-4 py-6">
-          <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
-            <ArrowRight className="size-4" strokeWidth={1.5} />
-            الرئيسية
-          </Link>
+          <BackLink to="/">الرئيسية</BackLink>
         </div>
       </div>
 

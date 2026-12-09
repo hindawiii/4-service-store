@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { BackLink } from "./BackLink";
 import logoIcon from "@/assets/logo-icon.png";
 import type { ReactNode } from "react";
 import { SiteFooter } from "./SiteFooter";
@@ -18,16 +18,10 @@ export function PageShell({
     <div dir="rtl" className="flex min-h-screen flex-col bg-background">
       <header className="border-b border-border bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
+          <BackLink to="/services">رجوع للمتجر</BackLink>
           <Link to="/" className="flex items-center gap-2 text-base font-extrabold text-foreground">
             <img src={logoIcon} alt="شعار inservice" width={36} height={36} className="size-9" />
             {SITE.name}
-          </Link>
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-primary"
-          >
-            المتجر
-            <ArrowRight className="size-4" strokeWidth={1.5} />
           </Link>
         </div>
       </header>
