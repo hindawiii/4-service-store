@@ -163,17 +163,21 @@ export function LandingPage({ services }: { services: Service[] }) {
       <section className="border-y border-border bg-card/30 py-16">
         <div className="mx-auto max-w-6xl px-4">
           <SectionTitle overline="أقسام المتجر" title="ماذا نقدّم لك؟" />
-          <div className="flex flex-wrap gap-3">
-            {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
-              <Link
-                key={c.id}
-                to="/services"
-                className="surface-card flex items-center gap-3 rounded-2xl px-5 py-4 transition-all hover:-translate-y-1 hover:glow-ring"
-              >
-                <ServiceIcon name={c.icon} className="size-5 text-primary" />
-                <span className="text-sm font-semibold text-card-foreground">{c.label}</span>
-              </Link>
-            ))}
+          <div className="-mx-4 snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-4 pb-2 [scrollbar-width:none]">
+            <div className="flex w-max gap-3">
+              {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
+                <Link
+                  key={c.id}
+                  to="/services"
+                  search={{ category: c.id }}
+                  className="surface-card flex snap-start items-center gap-2.5 rounded-panel px-4 py-3 transition-all hover:-translate-y-1 hover:glow-ring"
+                >
+                  <ServiceIcon name={c.icon} className="size-5 text-primary" />
+                  <span className="text-sm font-semibold text-card-foreground">{c.label}</span>
+                  <ArrowUpLeft className="size-4 text-muted-foreground" strokeWidth={2} />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

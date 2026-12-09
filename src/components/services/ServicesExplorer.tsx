@@ -17,9 +17,17 @@ const GUIDE_HUBS = [
   { to: "/phones", label: "صيانة الهواتف", icon: "Smartphone", cats: ["phones"], hint: "الشركات وأدوات التفليش" },
 ] as const satisfies readonly { to: string; label: string; icon: string; cats: readonly ServiceCategory[]; hint: string }[];
 
-export function ServicesExplorer({ services }: { services: Service[] }) {
+export function ServicesExplorer({
+  services,
+  initialCategory,
+}: {
+  services: Service[];
+  initialCategory?: string;
+}) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<ServiceCategory | "all">("all");
+  const [category, setCategory] = useState<ServiceCategory | "all">(
+    CATEGORIES.some((c) => c.id === initialCategory) ? (initialCategory as ServiceCategory) : "all",
+  );
   const { data: isAdmin } = useIsAdmin();
 
   const results = useMemo(() => {
@@ -88,7 +96,7 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
       </header>
 
       <div className="mx-auto max-w-6xl px-4">
-        <div className="-mx-4 overflow-x-auto px-4 py-5">
+        <div className="-mx-4 snap-x overflow-x-auto overscroll-x-contain px-4 py-5 [scrollbar-width:none]">
           <div className="flex w-max gap-2">
             {CATEGORIES.map((c) => {
               const active = c.id === category;
@@ -98,7 +106,7 @@ export function ServicesExplorer({ services }: { services: Service[] }) {
                   type="button"
                   onClick={() => setCategory(c.id)}
                   className={
-                    "flex items-center gap-2 rounded-panel border px-4 py-2.5 text-sm transition-colors " +
+                    "flex snap-start items-center gap-2 rounded-panel border px-4 py-2.5 text-sm transition-colors " +
                     (active
                       ? "border-primary/50 bg-primary/15 text-primary"
                       : "border-border bg-card/50 text-muted-foreground backdrop-blur hover:text-foreground")

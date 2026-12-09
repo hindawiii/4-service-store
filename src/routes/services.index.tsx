@@ -3,6 +3,8 @@ import { ServicesExplorer } from "@/components/services/ServicesExplorer";
 import { listServices } from "@/lib/services.functions";
 
 export const Route = createFileRoute("/services/")({
+  validateSearch: (search: Record<string, unknown>): { category?: string } =>
+    typeof search["category"] === "string" ? { category: search["category"] } : {},
   loader: () => listServices(),
   head: () => ({
     meta: [
@@ -28,5 +30,6 @@ export const Route = createFileRoute("/services/")({
 
 function ServicesPage() {
   const services = Route.useLoaderData();
-  return <ServicesExplorer services={services} />;
+  const { category } = Route.useSearch();
+  return <ServicesExplorer key={category ?? "all"} services={services} {...(category ? { initialCategory: category } : {})} />;
 }
