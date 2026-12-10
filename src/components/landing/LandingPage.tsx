@@ -151,19 +151,21 @@ export function LandingPage({ services }: { services: Service[] }) {
         </div>
       </section>
 
-      <section id="features" className="mx-auto max-w-6xl px-4 py-16">
-        <SectionTitle overline="لماذا inservice" title="مميزات تجعل تجربتك أسهل" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="features" className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
+        <SectionTitle overline="لماذا inservice" title="ما الذي يميزنا" />
+        <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
           {FEATURES.map((f) => (
-            <div key={f.title} className="surface-card rounded-3xl p-6">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-                <ServiceIcon name={f.icon} className="size-6" />
+            <li key={f.title} className="surface-card flex items-start gap-2.5 rounded-panel p-3.5">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <ServiceIcon name={f.icon} className="size-4" />
               </span>
-              <h3 className="mt-4 text-base font-bold text-card-foreground">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
-            </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-card-foreground">{f.title}</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{f.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="border-y border-border bg-card/30 py-16">
@@ -208,46 +210,36 @@ export function LandingPage({ services }: { services: Service[] }) {
         </section>
       )}
 
-      <section id="about" className="border-y border-border bg-card/30 py-16">
-        <div className="mx-auto max-w-6xl space-y-8 px-4">
-          <SectionTitle overline="من نحن" title="فريق تقني سوداني يؤمن بأن التقنية حق للجميع" />
-          <p className="max-w-3xl text-sm leading-loose text-muted-foreground sm:text-base">
-            بدأت inservice من حاجة بسيطة: كثير من المستخدمين في السودان يواجهون صعوبة في الوصول إلى
-            الخدمات الرقمية العالمية — سواء بسبب وسائل الدفع أو الأسعار أو غياب الدعم بالعربية. جمعنا
-            خبرتنا في الأنظمة والبرمجة والدعم الفني في متجر واحد يقدّم الخدمة بلغتك، بسعر تقدر عليه،
-            وبطريقة دفع تستخدمها كل يوم.
-          </p>
-          <div className="grid gap-4 md:grid-cols-3">
-            <InfoCard
-              icon={Target}
-              title="هدفنا"
-              text="أن نجعل كل خدمة رقمية يحتاجها المستخدم السوداني متاحة خلال دقائق، بلا تعقيد وبلا حواجز دفع."
-            />
-            <InfoCard
-              icon={MessageCircle}
-              title="رسالتنا"
-              text="نقدّم خدمات تقنية موثوقة وبأسعار عادلة، مع دعم إنساني بالعربية يشرح ويطمئن قبل وبعد التنفيذ."
-            />
-            <InfoCard
-              icon={Compass}
-              title="رؤيتنا"
-              text="أن نصبح الوجهة الأولى للخدمات الرقمية في السودان، ومنصة تعليمية ترفع مهارات جيل كامل."
-            />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { icon: Heart, t: "الصدق", d: "لا وعود مبالغ فيها — نقول ما ننفّذه بالضبط." },
-              { icon: ShieldCheck, t: "الأمان", d: "بياناتك وإثبات دفعك محفوظة بشكل خاص ومشفّر." },
-              { icon: Clock, t: "الالتزام", d: "نحترم وقتك ونلتزم بالمدة المتفق عليها." },
-            ].map((v) => (
-              <div key={v.t} className="flex items-start gap-3 rounded-2xl border border-border p-4">
-                <v.icon className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />
-                <div>
-                  <h4 className="text-sm font-bold text-foreground">{v.t}</h4>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{v.d}</p>
+      <section id="about" className="border-y border-border bg-card/30 py-12 sm:py-14">
+        <div className="mx-auto max-w-6xl px-4">
+          <SectionTitle overline="من نحن" title="فريق تقني سوداني" />
+          <div className="grid gap-3 md:grid-cols-[1.4fr_1fr]">
+            <div className="surface-card rounded-panel p-5">
+              <h3 className="text-sm font-bold text-card-foreground">المشكلة التي نحلها</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                الوصول للخدمات الرقمية العالمية صعب في السودان بسبب الدفع والأسعار وغياب الدعم بالعربية.
+                نقدّمها لك بلغتك وبسعر مناسب وبوسيلة دفع تستخدمها يومياً.
+              </p>
+              <Link
+                to="/about"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                قراءة القصة كاملة
+                <ArrowUpLeft className="size-4" strokeWidth={2} />
+              </Link>
+            </div>
+            <dl className="grid grid-cols-3 gap-2.5 md:grid-cols-1">
+              {[
+                { k: `${services.length}+`, v: "خدمة وأداة" },
+                { k: "7", v: "أدلة تقنية مجانية" },
+                { k: "4", v: "وسائل دفع محلية" },
+              ].map((x) => (
+                <div key={x.v} className="surface-card flex flex-col items-center justify-center rounded-panel p-3 md:flex-row md:justify-start md:gap-3">
+                  <dt className="text-lg font-extrabold text-primary">{x.k}</dt>
+                  <dd className="text-xs text-muted-foreground">{x.v}</dd>
                 </div>
-              </div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </section>
