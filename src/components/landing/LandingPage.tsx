@@ -58,7 +58,7 @@ const FEATURES = [
 
 const STEPS = [
   { n: "1", title: "اختر خدمتك", text: "تصفح المتجر وأضف ما تحتاجه إلى السلة." },
-  { n: "2", title: "ادفع بطريقتك", text: "بنكك أو تحويل بنكي أو USDT، ثم ارفع إثبات الدفع." },
+  { n: "2", title: "ادفع بطريقتك", text: "اختر وسيلة الدفع ثم ارفع إثبات التحويل." },
   { n: "3", title: "نؤكد الطلب", text: "نراجع الدفع ونبدأ التنفيذ ونحدّث حالة الطلب لحظياً." },
   { n: "4", title: "استلم وقيّم", text: "تستلم الخدمة كاملة، ويسعدنا تقييمك لتحسين جودتنا." },
 ];
@@ -252,36 +252,35 @@ export function LandingPage({ services }: { services: Service[] }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <SectionTitle overline="كيف نعمل" title="أربع خطوات فقط" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="how" className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
+        <SectionTitle overline="كيف نعمل" title="من الطلب إلى الاستلام في أربع خطوات" />
+        <ol className="relative grid gap-3 lg:grid-cols-4">
           {STEPS.map((s) => (
-            <div key={s.n} className="surface-card relative rounded-3xl p-6">
-              <span className="flex size-10 items-center justify-center rounded-2xl bg-accent/15 text-sm font-extrabold text-accent">
+            <li key={s.n} className="surface-card flex gap-3 rounded-panel p-4">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-extrabold text-accent">
                 {s.n}
               </span>
-              <h3 className="mt-4 text-base font-bold text-card-foreground">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-card/30 py-16">
-        <div className="mx-auto max-w-6xl px-4">
-          <SectionTitle overline="طرق الدفع" title="ادفع بالطريقة التي تناسبك" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PAYMENTS.map((p) => (
-              <div key={p.label} className="surface-card flex items-center gap-3 rounded-2xl p-5">
-                <p.icon className="size-6 shrink-0 text-primary" strokeWidth={1.5} />
-                <div>
-                  <div className="text-sm font-bold text-card-foreground">{p.label}</div>
-                  <div className="text-xs text-muted-foreground">{p.note}</div>
-                </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-card-foreground">{s.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{s.text}</p>
+                {s.n === "2" && (
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
+                    {PAYMENTS.map((p) => (
+                      <li
+                        key={p.label}
+                        title={p.note}
+                        className="inline-flex items-center gap-1 rounded-md border border-border bg-background/50 px-2 py-1 text-[11px] font-medium text-foreground"
+                      >
+                        <p.icon className="size-3.5 text-primary" strokeWidth={1.75} />
+                        {p.label}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-20">
