@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import heroImage from "@/assets/hero.jpg.asset.json";
 import {
   ArrowUpLeft,
   BadgeCheck,
@@ -100,47 +101,52 @@ export function LandingPage({ services }: { services: Service[] }) {
         </div>
       </header>
 
-      <section className="hero-surface border-b border-border">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <div className="max-w-2xl space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-chip border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary">
-              <BadgeCheck className="size-4" strokeWidth={1.5} />
-              خدمات رقمية موثوقة من الخرطوم إلى العالم
+      <section className="relative isolate overflow-hidden border-b border-border">
+        <img
+          src={heroImage.url}
+          alt=""
+          aria-hidden="true"
+          width={1904}
+          height={816}
+          fetchPriority="high"
+          className="absolute inset-0 -z-20 size-full object-cover object-left"
+        />
+        <div className="absolute inset-0 -z-10 bg-linear-to-l from-background via-background/85 to-background/20" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-linear-to-t from-background to-transparent" />
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-1.5 rounded-chip border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary backdrop-blur">
+              <BadgeCheck className="size-3.5" strokeWidth={1.75} />
+              خدمات رقمية موثوقة من الخرطوم
             </span>
-            <h1 className="text-3xl font-extrabold leading-tight text-foreground sm:text-5xl">
+            <h1 className="mt-3 text-[clamp(1.75rem,1.2rem+2.6vw,3rem)] font-extrabold leading-tight text-foreground">
               كل خدماتك التقنية في مكان واحد
             </h1>
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              تثبيت أنظمة، اشتراكات ذكاء اصطناعي، دعم فني عن بُعد، ودورات مميزة — بأسعار تبدأ من{" "}
-              <span className="font-bold text-accent">${minPrice}</span> وتنفيذ سريع ودفع محلي مريح.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+              أنظمة، اشتراكات ذكاء اصطناعي، ودعم فني عن بُعد — تبدأ من{" "}
+              <span className="font-bold text-accent">${minPrice}</span> بدفع محلي مريح.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-6 inline-flex items-center rounded-panel border border-border bg-card/60 p-1 backdrop-blur">
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 rounded-chip bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
               >
-                ابدأ الآن
+                تصفح المتجر
                 <ArrowUpLeft className="size-4" strokeWidth={2} />
               </Link>
-              <a
-                href="#about"
-                className="inline-flex items-center gap-2 rounded-2xl border border-border bg-card/60 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur transition-colors hover:text-primary"
+              <span className="mx-1 h-4 w-px bg-border" aria-hidden="true" />
+              <Link
+                to="/auth"
+                className="rounded-chip px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
               >
-                تعرّف علينا
-              </a>
+                إنشاء حساب
+              </Link>
             </div>
-            <dl className="grid max-w-lg grid-cols-3 gap-3 pt-4">
-              {[
-                { k: `${services.length}+`, v: "خدمة متاحة" },
-                { k: "24/7", v: "استقبال الطلبات" },
-                { k: "100%", v: "دفع محلي آمن" },
-              ].map((s) => (
-                <div key={s.v} className="surface-card rounded-2xl px-3 py-4 text-center">
-                  <dt className="text-xl font-extrabold text-primary">{s.k}</dt>
-                  <dd className="mt-1 text-xs text-muted-foreground">{s.v}</dd>
-                </div>
-              ))}
-            </dl>
+            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+              <li><span className="font-bold text-primary">{services.length}+</span> خدمة</li>
+              <li>تنفيذ سريع</li>
+              <li>إثبات تحويل بنكك وUSDT</li>
+            </ul>
           </div>
         </div>
       </section>
